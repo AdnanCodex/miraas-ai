@@ -1,0 +1,45 @@
+@prefix miraas: <https://example.org/miraas#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Miraas AI family + inheritance ontology (Turtle / OWL, Protege-ready).
+# Classes model kinship; rules themselves live in the symbolic engine,
+# because OWL cannot express Awl/Radd arithmetic or non-monotonic hajb.
+
+miraas:Person a owl:Class .
+miraas:Deceased a owl:Class ; rdfs:subClassOf miraas:Person .
+miraas:Heir a owl:Class ; rdfs:subClassOf miraas:Person .
+miraas:FixedShareHeir a owl:Class ; rdfs:subClassOf miraas:Heir .
+miraas:ResiduaryHeir a owl:Class ; rdfs:subClassOf miraas:Heir .
+miraas:ExcludedHeir a owl:Class ; rdfs:subClassOf miraas:Heir .
+miraas:Spouse a owl:Class ; rdfs:subClassOf miraas:FixedShareHeir .
+miraas:Parent a owl:Class ; rdfs:subClassOf miraas:Heir .
+miraas:Child a owl:Class ; rdfs:subClassOf miraas:Heir .
+miraas:Sibling a owl:Class ; rdfs:subClassOf miraas:Heir .
+miraas:FullSibling a owl:Class ; rdfs:subClassOf miraas:Sibling .
+miraas:MaternalSibling a owl:Class ; rdfs:subClassOf miraas:Sibling .
+miraas:Estate a owl:Class .
+miraas:Asset a owl:Class .
+miraas:Debt a owl:Class .
+miraas:Bequest a owl:Class .
+miraas:InheritanceRule a owl:Class .
+miraas:Reference a owl:Class .
+
+miraas:parentOf a owl:ObjectProperty ; rdfs:domain miraas:Person ; rdfs:range miraas:Person .
+miraas:childOf a owl:ObjectProperty ; owl:inverseOf miraas:parentOf .
+miraas:spouseOf a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:domain miraas:Person ; rdfs:range miraas:Person .
+miraas:siblingOf a owl:ObjectProperty , owl:SymmetricProperty ;
+    rdfs:domain miraas:Person ; rdfs:range miraas:Person .
+miraas:excludedBy a owl:ObjectProperty ; rdfs:domain miraas:Heir ; rdfs:range miraas:Person .
+miraas:governedBy a owl:ObjectProperty ; rdfs:domain miraas:Heir ; rdfs:range miraas:InheritanceRule .
+miraas:supportedBy a owl:ObjectProperty ; rdfs:domain miraas:InheritanceRule ; rdfs:range miraas:Reference .
+miraas:hasShare a owl:DatatypeProperty ; rdfs:domain miraas:Heir ; rdfs:range xsd:string .
+miraas:deathDate a owl:DatatypeProperty ; rdfs:domain miraas:Person ; rdfs:range xsd:date .
+
+miraas:Quran411 a miraas:Reference ; rdfs:label "Qur'an 4:11 - children and parents" .
+miraas:Quran412 a miraas:Reference ; rdfs:label "Qur'an 4:12 - spouses and maternal siblings" .
+miraas:Quran4176 a miraas:Reference ; rdfs:label "Qur'an 4:176 - full siblings (kalala)" .
+miraas:Bukhari6732 a miraas:Reference ;
+    rdfs:label "Sahih al-Bukhari 6732; Sahih Muslim 1615 - residue to closest male relative" .

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Miraas AI میراث</title>
+<link rel="icon" type="image/png" href="miraas-icon.png">
+<link rel="stylesheet" href="styles.css"></head><body>
+<nav><div class="brand">Miraas<b>AI</b> میراث</div>
+<div><button id="darkBtn" type="button">Dark</button></div></nav>
+<main>
+<section class="hero"><span class="pill">Hanafi subset · Exact fractions</span>
+<h1>Inheritance shares,<br><b>explained clearly.</b></h1>
+<p id="tagline">Eligible heirs, exclusions, exact shares, with rule and reference.</p></section>
+
+<section class="card"><h2 id="hFamily">Family</h2><div id="family"></div>
+<label class="row"><span>Other relatives also survive</span><input type="checkbox" id="otherRel"></label>
+<p class="small">Ticked = engine refuses (unmodelled relatives, or more than one successive death, for one second death use the Munasakhat section below).</p>
+<h3>Impediments check</h3>
+<label class="row"><span>An heir killed the deceased</span><input type="checkbox" id="impKilled"></label>
+<label class="row"><span>An heir differs in religion</span><input type="checkbox" id="impReligion"></label>
+<label class="row"><span>Adopted/step-child counted as child</span><input type="checkbox" id="impAdopted"></label>
+<label class="row"><span>Unborn or missing heir</span><input type="checkbox" id="impUnborn"></label>
+<p class="small">Any ticked = calculation refused; seek scholarly/legal review.</p>
+<button class="ghost" data-preset="umari" type="button">al-Umariyyah</button>
+<button class="ghost" data-preset="awl" type="button">Awl</button>
+<button class="ghost" data-preset="radd" type="button">Radd</button>
+<button class="ghost" data-preset="family" type="button">Wife + children</button></section>
+
+<div class="grid2">
+<section class="card"><h2>Estate (PKR)</h2><div class="money" id="estate"></div>
+<p class="small">Funeral → debts (incl. unpaid mahr) → bequest (max 1/3) → heirs.</p></section>
+<section class="card no-print"><h2>Describe in words</h2>
+<textarea id="nl" rows="3" placeholder="Marhoom ki biwi, 2 betay, 1 beti aur maa zinda hain"></textarea>
+<p><button class="ghost" id="parseBtn" type="button">Extract facts</button></p><div id="nlOut"></div></section>
+</div>
+
+<div class="calc-bar no-print"><button class="primary" id="calcBtn" type="button">Calculate shares</button></div>
+
+<section class="card"><h2>Family tree</h2><div class="tree" id="tree">, </div></section>
+<section class="card"><h2>Distribution</h2><div id="result">, </div><div id="diff"></div>
+<p><button class="ghost no-print" id="printBtn" type="button">Print / PDF</button></p></section>
+<section class="card"><h2>Intelligence</h2><div id="intelligence">, </div></section>
+<section class="card"><h2>Reasoning</h2><div class="graph" id="graph"></div><ol class="trace" id="trace"></ol></section>
+<section class="card"><h2>Qur'an &amp; Hadith evidence</h2>
+<div class="row"><span><b>Qur'an 4:11</b>, children and parents: son receives the share of two daughters; each parent 1/6 with a child; mother 1/3 with no child.</span><a class="ref" href="https://quran.com/4/11" target="_blank" rel="noopener">Read verse</a></div>
+<div class="row"><span><b>Qur'an 4:12</b>, spouses and maternal siblings: husband 1/2 or 1/4, wives 1/4 or 1/8; maternal siblings 1/6, or 1/3 shared.</span><a class="ref" href="https://quran.com/4/12" target="_blank" rel="noopener">Read verse</a></div>
+<div class="row"><span><b>Qur'an 4:176</b>, kalala: full sister 1/2, two or more sisters 2/3, brothers and sisters share 2:1.</span><a class="ref" href="https://quran.com/4/176" target="_blank" rel="noopener">Read verse</a></div>
+<div class="row"><span><b>Sahih al-Bukhari 6732 · Sahih Muslim 1615</b>, give fixed shares first, residue to the closest male relative.</span></div>
+<div class="row"><span><b>Sahih al-Bukhari 6736</b>, full sisters take the residue alongside daughters.</span></div>
+<div class="row"><span><b>Sahih al-Bukhari 2742 · Sahih Muslim 1628</b>, bequest limited to one-third.</span></div>
+<p class="small">Awl and Radd are classical Hanafi fara'id principles, not direct verses.</p></section>
+<section class="card no-print"><h2>Verify distribution</h2><div id="verifyInputs"></div>
+<p><button class="ghost" id="verifyBtn" type="button">Compare</button></p><div id="verifyOut"></div></section>
+</main>
+<script src="app-1.js"></script>
+<script src="app-2.js"></script>
+<script src="app-3.js"></script>
+<script src="app-4.js"></script>
+</body></html>

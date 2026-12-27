@@ -1,0 +1,41 @@
+{
+ "author": "Muhammad Adnan",
+ "build": {
+  "appId": "com.adnan.miraasai",
+  "files": [
+   "main.js",
+   "app/**",
+   "package.json"
+  ],
+  "nsis": {
+   "allowToChangeInstallationDirectory": true,
+   "createDesktopShortcut": true,
+   "createStartMenuShortcut": true,
+   "oneClick": false,
+   "perMachine": false,
+   "shortcutName": "Miraas AI",
+   "uninstallDisplayName": "Miraas AI",
+   "installerIcon": "build/icon.ico",
+   "uninstallerIcon": "build/icon.ico"
+  },
+  "productName": "Miraas AI",
+  "win": {
+   "artifactName": "Miraas_AI_Setup.exe",
+   "target": "nsis",
+   "icon": "build/icon.ico",
+   "signAndEditExecutable": false
+  }
+ },
+ "description": "Miraas AI \u2014 offline Islamic inheritance (Hanafi) calculator by Muhammad Adnan",
+ "devDependencies": {
+  "electron": "^33.2.0",
+  "electron-builder": "^24.13.3"
+ },
+ "main": "main.js",
+ "name": "miraas-ai",
+ "scripts": {
+  "dist": "electron-builder --win nsis",
+  "start": "electron ."
+ },
+ "version": "1.0.0"
+}

@@ -1,0 +1,30 @@
+# Secrets and signing material — never commit
+hidden_files/
+*.keystore
+*.jks
+.env
+.env.*
+
+# Python
+__pycache__/
+.pytest_cache/
+
+# Node / Electron build output
+node_modules/
+desktop/dist/
+
+# Android local and build files
+android/local.properties
+android/.gradle/
+android/app/build/
+
+# Built binaries (distributed separately, not in the repo)
+*.exe
+*.apk
+
+# Local frontend backups and old versions
+frontend/backup-*/
+frontend/design_samples.html
+frontend/index_v1.html
+frontend/index_v3.html
+frontend/index_ur_v3.html
